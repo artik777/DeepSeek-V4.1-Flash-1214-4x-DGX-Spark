@@ -321,7 +321,7 @@ pub fn api_tool_name(enc: Encoding, name: &str) -> (Option<&str>, &str) {
     (None, name)
 }
 
-fn tools_from_openai_format(tools: &Value, enc: Encoding) -> Result<Vec<Value>, EncodeError> {
+pub(crate) fn tools_from_openai_format(tools: &Value, enc: Encoding) -> Result<Vec<Value>, EncodeError> {
     let arr = tools.as_array().ok_or_else(|| err("tools must be a list"))?;
     if enc == Encoding::V41 {
         return arr.iter().map(|t| get(t, "function").cloned().ok_or_else(|| err("KeyError: 'function'"))).collect();

@@ -1,0 +1,50 @@
+{
+  "model": "DeepSeek-V4.1-Flash-1214-DERISKED-FP8-Pico",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Weather in Oslo please."
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get current weather for a city",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_time",
+        "description": "Get current local time for a city",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": "required"
+}
